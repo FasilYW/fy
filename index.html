@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fasil Yoseph — Portfolio</title>
+  <meta name="description" content="Personal portfolio: bio, about me, education, experience, and contact." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --fg: #0b0b0f;
+      --muted: rgba(11,11,15,.62);
+      --card: rgba(11,11,15,.03);
+      --border: rgba(11,11,15,.08);
+      --shadow: 0 18px 45px rgba(0,0,0,.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--fg); }
+    .link-underline{ position: relative; display:inline-block; }
+    .link-underline::after{
+      content:""; position:absolute; left:0; bottom:-6px; height:1px; width:0;
+      background: rgba(11,11,15,.75); transition: width .25s ease;
+    }
+    .link-underline:hover::after{ width:100%; }
+    .press:active{ transform: translateY(1px) scale(.99); }
+    .chip{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.65);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .chip:hover{
+      background: #0b0b0f;
+      color: white;
+      transform: translateY(-2px);
+    }
+    .reveal{ opacity:0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.is-visible{ opacity:1; transform: translateY(0); }
+    
+    /* Scroll-to-top button */
+    .scroll-top-btn {
+      position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%;
+      background: #0b0b0f; color: white; border: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s, transform 0.2s;
+      z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .scroll-top-btn.show { opacity: 1; visibility: visible; }
+    .scroll-top-btn:hover { transform: translateY(-3px); background: black; }
+    .scroll-top-btn:active { transform: translateY(1px); }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ["Great Vibes", "cursive"],
+            serif: ["Gilda Display", "serif"],
+            sans: ["Montserrat", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="font-sans">
+
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <div class="mx-auto max-w-6xl px-5">
+      <nav class="mt-4 rounded-2xl border" style="border-color: var(--border); background: rgba(255,255,255,.72); backdrop-filter: blur(14px);">
+        <div class="flex items-center justify-between px-5 py-4">
+          <a href="#home" class="font-script text-3xl md:text-4xl leading-none hover:opacity-70 transition-opacity">Fasil Yoseph</a>
+          <div class="hidden md:flex items-center gap-10 text-xs tracking-[0.22em] uppercase">
+            <a class="text-black/60 hover:text-black transition-colors link-underline" href="#home">Home</a>
+            <a class="text-black/60 hover:text-black transition-colors link-underline" href="#about">About</a>
+            <a class="text-black/60 hover:text-black transition-colors link-underline" href="#education">Education</a>
+            <a class="text-black/60 hover:text-black transition-colors link-underline" href="#experience">Experience</a>
+            <a class="text-black/60 hover:text-black transition-colors link-underline" href="#contact">Contact</a>
+          </div>
+          <button id="btnMenu" class="md:hidden press rounded-xl px-3 py-2 border text-sm" style="border-color: var(--border); background: rgba(11,11,15,.03);">Menu</button>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden border-t px-5 py-4" style="border-color: var(--border);">
+          <div class="grid gap-3 text-xs tracking-[0.22em] uppercase">
+            <a href="#home">Home</a> <a href="#about">About</a> <a href="#education">Education</a>
+            <a href="#experience">Experience</a> <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="h-28 md:h-32"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="px-5 py-12 md:py-20">
+      <div class="mx-auto max-w-4xl">
+        <div class="reveal text-center">
+          <h1 class="font-script text-5xl md:text-6xl lg:text-7xl leading-tight">Fasil Yoseph</h1>
+          <p class="font-serif text-2xl md:text-3xl text-black/80 mt-4">Software Developer | Aspiring Data Analyst</p>
+          <div class="space-y-4 mt-8 max-w-3xl mx-auto">
+            <h2 class="font-serif text-2xl md:text-3xl text-black/80">Biography</h2>
+            <p class="text-[15px] md:text-[16px] leading-relaxed" style="color: var(--muted);">
+              Fasil Yoseph is a dynamic and proactive high school graduate with experience in Firebase, PHP, React, GitHub, and MongoDB, alongside strong report-writing skills. He has successfully contributed to multiple high school class projects, demonstrating adaptability, technical competence, and a commitment to organizational efficiency. Fasil brings proven ability to collaborate effectively within teams, drive impactful results, and uphold confidentiality in sensitive environments.
+              <br><br>
+              His approach is practical and problem-focused. He believes technology should solve real problems, not just look good on paper. Fasil is currently building his portfolio with real-world projects and looking for opportunities to grow as a software professional. His goal is to help organizations in public safety, media, and logistics use technology to improve outcomes and serve communities better.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 justify-center mt-8">
+            <a href="https://drive.google.com/file/d/1AsXzcZWxZWD9IkNohjkkT28e0eDse9h1/view" target="_blank" class="press inline-flex items-center gap-2 rounded-full px-7 py-4 text-xs tracking-[0.22em] uppercase border text-black hover:bg-black hover:text-white transition" style="border-color: var(--border);">Download CV</a>
+          </div>
+          <div class="flex flex-wrap gap-2 justify-center pt-2 mt-4">
+            <span class="chip rounded-full px-4 py-2 text-xs">MongoDB</span>
+            <span class="chip rounded-full px-4 py-2 text-xs">React</span>
+            <span class="chip rounded-full px-4 py-2 text-xs">Firebase</span>
+            <span class="chip rounded-full px-4 py-2 text-xs">PHP</span>
+          </div>
+          <div class="flex justify-center mt-8">
+            <div class="relative w-[200px] h-[200px] md:w-[240px] md:h-[240px] rounded-full overflow-hidden mx-auto" style="box-shadow: var(--shadow); border: 2px solid var(--border);">
+              <img id="profilePhoto" src="" alt="Fasil Yoseph profile photo" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+          </div>
+          <script> document.getElementById("profilePhoto").src = "https://drive.google.com/thumbnail?id=1dkjgiuMjMIhEefN572vDAF23UlgE5LFY&sz=w800"; </script>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="px-5 py-20 md:py-28" style="background: linear-gradient(to bottom, #fff, rgba(11,11,15,.015));">
+      <div class="mx-auto max-w-4xl">
+        <div class="reveal">
+          <h2 class="font-serif text-4xl md:text-5xl text-center mb-10">About Me</h2>
+          <div class="space-y-6 text-center text-[15px] md:text-[16px] leading-relaxed" style="color: var(--muted);">
+            <p>I am a proactive and adaptable high school graduate with hands-on experience in modern web technologies including Firebase, PHP, React, GitHub, and MongoDB. I have successfully contributed to multiple class projects, demonstrating technical competence and a strong commitment to organizational efficiency.</p>
+            <p>My background includes full-stack development, database management, and report writing. I thrive in collaborative environments and have a proven ability to drive impactful results while maintaining confidentiality in sensitive settings. I enjoy building things that solve real problems, which is why I focused my projects on helping emergency responders coordinate faster and newsrooms publish more efficiently.</p>
+            <p>Outside of coding, I enjoy learning about emerging tech trends, contributing to open-source projects, and finding ways to apply software development to social impact. My long-term goal is to help Ethiopian organizations adopt robust, scalable technology solutions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELEVATOR PITCH SECTION WITH EMBEDDED VIDEO -->
+    <section id="elevator-pitch" class="px-5 py-20 md:py-28" style="background: linear-gradient(to bottom, #fff, rgba(11,11,15,.015));">
+      <div class="mx-auto max-w-4xl">
+        <div class="reveal">
+          <h2 class="font-serif text-4xl md:text-5xl text-center mb-10">Elevator Pitch</h2>
+          <div class="rounded-2xl overflow-hidden shadow-lg" style="border: 1px solid var(--border); background: var(--card);">
+            <iframe src="https://drive.google.com/file/d/1A_i8VDtr8Omv9Y_3Pz5TEY0TioY6syQG/preview" width="100%" height="450" allow="autoplay" allowfullscreen></iframe>
+          </div>
+          <p class="text-center text-xs mt-4 text-gray-400">🎥 Watch my 1-minute elevator pitch above</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="px-5 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal">
+          <h2 class="font-serif text-4xl md:text-5xl text-center mb-12">Education</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <article class="group rounded-2xl p-8 border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style="border-color: var(--border); background: var(--card);">
+              <div class="flex justify-center mb-6"><div class="rounded-full p-4 transition-all duration-500 bg-black/5 text-black group-hover:bg-black group-hover:text-white group-hover:scale-110">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M28.56 14.5626C28.7987 14.4573 29.0013 14.2843 29.1426 14.065C29.2839 13.8457 29.3578 13.5898 29.3551 13.3289C29.3524 13.0681 29.2732 12.8137 29.1274 12.5974C28.9816 12.3811 28.7755 12.2123 28.5347 12.1119L17.1067 6.90661C16.7593 6.74815 16.3819 6.66614 16 6.66614C15.6182 6.66614 15.2408 6.74815 14.8933 6.90661L3.46667 12.1066C3.2293 12.2106 3.02736 12.3815 2.88556 12.5984C2.74376 12.8153 2.66824 13.0688 2.66824 13.3279C2.66824 13.5871 2.74376 13.8406 2.88556 14.0575C3.02736 14.2744 3.2293 14.4453 3.46667 14.5493L14.8933 19.7599C15.2408 19.9184 15.6182 20.0004 16 20.0004C16.3819 20.0004 16.7593 19.9184 17.1067 19.7599L28.56 14.5626Z" stroke-width="2.4"/><path d="M29.3333 13.3334V21.3334" stroke-width="2.4"/><path d="M8 16.6666V21.3333C8 22.3942 8.84286 23.4116 10.3431 24.1617C11.8434 24.9119 13.8783 25.3333 16 25.3333C18.1217 25.3333 20.1566 24.9119 21.6569 24.1617C23.1571 23.4116 24 22.3942 24 21.3333V16.6666" stroke-width="2.4"/></svg>
+              </div></div>
+              <h3 class="font-serif text-xl text-center mb-2">High School Diploma</h3>
+              <p class="text-center text-sm mb-1" style="color: var(--muted);">Saint Joseph High School</p>
+              <p class="text-center text-xs uppercase mb-5" style="color: var(--muted);">Graduated 2021</p>
+              <p class="text-sm text-center" style="color: var(--muted);">Graduated with top grades. Built a strong foundation in mathematics, logic and IT.</p>
+            </article>
+            <article class="group rounded-2xl p-8 border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style="border-color: var(--border); background: var(--card);">
+              <div class="flex justify-center mb-6"><div class="rounded-full p-4 transition-all duration-500 bg-black/5 text-black group-hover:bg-black group-hover:text-white group-hover:scale-110">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M28.56 14.5626C28.7987 14.4573 29.0013 14.2843 29.1426 14.065C29.2839 13.8457 29.3578 13.5898 29.3551 13.3289C29.3524 13.0681 29.2732 12.8137 29.1274 12.5974C28.9816 12.3811 28.7755 12.2123 28.5347 12.1119L17.1067 6.90661C16.7593 6.74815 16.3819 6.66614 16 6.66614C15.6182 6.66614 15.2408 6.74815 14.8933 6.90661L3.46667 12.1066C3.2293 12.2106 3.02736 12.3815 2.88556 12.5984C2.74376 12.8153 2.66824 13.0688 2.66824 13.3279C2.66824 13.5871 2.74376 13.8406 2.88556 14.0575C3.02736 14.2744 3.2293 14.4453 3.46667 14.5493L14.8933 19.7599C15.2408 19.9184 15.6182 20.0004 16 20.0004C16.3819 20.0004 16.7593 19.9184 17.1067 19.7599L28.56 14.5626Z" stroke-width="2.4"/><path d="M29.3333 13.3334V21.3334" stroke-width="2.4"/><path d="M8 16.6666V21.3333C8 22.3942 8.84286 23.4116 10.3431 24.1617C11.8434 24.9119 13.8783 25.3333 16 25.3333C18.1217 25.3333 20.1566 24.9119 21.6569 24.1617C23.1571 23.4116 24 22.3942 24 21.3333V16.6666" stroke-width="2.4"/></svg>
+              </div></div>
+              <h3 class="font-serif text-xl text-center mb-2">Self-Taught Full-Stack</h3>
+              <p class="text-center text-sm mb-1" style="color: var(--muted);">Online Courses & Projects</p>
+              <p class="text-center text-xs uppercase mb-5" style="color: var(--muted);">2021 — Present</p>
+              <p class="text-sm text-center" style="color: var(--muted);">React, Node.js, Firebase, MongoDB, PHP. Full-stack development and API integration.</p>
+            </article>
+            <article class="group rounded-2xl p-8 border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style="border-color: var(--border); background: var(--card);">
+              <div class="flex justify-center mb-6"><div class="rounded-full p-4 transition-all duration-500 bg-black/5 text-black group-hover:bg-black group-hover:text-white group-hover:scale-110">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M28.56 14.5626C28.7987 14.4573 29.0013 14.2843 29.1426 14.065C29.2839 13.8457 29.3578 13.5898 29.3551 13.3289C29.3524 13.0681 29.2732 12.8137 29.1274 12.5974C28.9816 12.3811 28.7755 12.2123 28.5347 12.1119L17.1067 6.90661C16.7593 6.74815 16.3819 6.66614 16 6.66614C15.6182 6.66614 15.2408 6.74815 14.8933 6.90661L3.46667 12.1066C3.2293 12.2106 3.02736 12.3815 2.88556 12.5984C2.74376 12.8153 2.66824 13.0688 2.66824 13.3279C2.66824 13.5871 2.74376 13.8406 2.88556 14.0575C3.02736 14.2744 3.2293 14.4453 3.46667 14.5493L14.8933 19.7599C15.2408 19.9184 15.6182 20.0004 16 20.0004C16.3819 20.0004 16.7593 19.9184 17.1067 19.7599L28.56 14.5626Z" stroke-width="2.4"/><path d="M29.3333 13.3334V21.3334" stroke-width="2.4"/><path d="M8 16.6666V21.3333C8 22.3942 8.84286 23.4116 10.3431 24.1617C11.8434 24.9119 13.8783 25.3333 16 25.3333C18.1217 25.3333 20.1566 24.9119 21.6569 24.1617C23.1571 23.4116 24 22.3942 24 21.3333V16.6666" stroke-width="2.4"/></svg>
+              </div></div>
+              <h3 class="font-serif text-xl text-center mb-2">ALX Data Analytics</h3>
+              <p class="text-center text-sm mb-1" style="color: var(--muted);">ALX Africa</p>
+              <p class="text-center text-xs uppercase mb-5" style="color: var(--muted);">2024 — Present</p>
+              <p class="text-sm text-center" style="color: var(--muted);">Data analytics track with focus on data structures, algorithms, and system design.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="px-5 py-20 md:py-28" style="background: linear-gradient(to bottom, rgba(11,11,15,.015), #fff);">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal">
+          <h2 class="font-serif text-4xl md:text-5xl text-center mb-12">Experience</h2>
+          <div class="grid md:grid-cols-2 gap-6">
+            <article class="group rounded-2xl p-8 border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style="border-color: var(--border); background: var(--card);">
+              <div class="flex justify-center mb-6"><div class="rounded-full p-4 transition-all duration-500 bg-black/5 text-black group-hover:bg-black group-hover:text-white group-hover:scale-110">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M21.3333 26.6667V5.33341C21.3333 4.62617 21.0524 3.94789 20.5523 3.4478C20.0522 2.9477 19.3739 2.66675 18.6667 2.66675H13.3333C12.6261 2.66675 11.9478 2.9477 11.4477 3.4478C10.9476 3.94789 10.6667 4.62617 10.6667 5.33341V26.6667" stroke-width="2.4"/><path d="M26.6667 8H5.33334C3.86058 8 2.66667 9.19391 2.66667 10.6667V24C2.66667 25.4728 3.86058 26.6667 5.33334 26.6667H26.6667C28.1394 26.6667 29.3333 25.4728 29.3333 24V10.6667C29.3333 9.19391 28.1394 8 26.6667 8Z" stroke-width="2.4"/></svg>
+              </div></div>
+              <h3 class="font-serif text-xl text-center mb-2">Intern</h3>
+              <p class="text-center text-sm mb-1" style="color: var(--muted);">Ethiopian Press Agency</p>
+              <p class="text-center text-xs uppercase mb-5" style="color: var(--muted);">June 2024 — Aug 2024</p>
+              <p class="text-sm text-center" style="color: var(--muted);">PHP-based blog and article management modules. Optimized database performance and system reliability.</p>
+            </article>
+            <article class="group rounded-2xl p-8 border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style="border-color: var(--border); background: var(--card);">
+              <div class="flex justify-center mb-6"><div class="rounded-full p-4 transition-all duration-500 bg-black/5 text-black group-hover:bg-black group-hover:text-white group-hover:scale-110">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M21.3333 26.6667V5.33341C21.3333 4.62617 21.0524 3.94789 20.5523 3.4478C20.0522 2.9477 19.3739 2.66675 18.6667 2.66675H13.3333C12.6261 2.66675 11.9478 2.9477 11.4477 3.4478C10.9476 3.94789 10.6667 4.62617 10.6667 5.33341V26.6667" stroke-width="2.4"/><path d="M26.6667 8H5.33334C3.86058 8 2.66667 9.19391 2.66667 10.6667V24C2.66667 25.4728 3.86058 26.6667 5.33334 26.6667H26.6667C28.1394 26.6667 29.3333 25.4728 29.3333 24V10.6667C29.3333 9.19391 28.1394 8 26.6667 8Z" stroke-width="2.4"/></svg>
+              </div></div>
+              <h3 class="font-serif text-xl text-center mb-2">Co-Developer — Accident Report System</h3>
+              <p class="text-center text-sm mb-1" style="color: var(--muted);">Independent Project</p>
+              <p class="text-center text-xs uppercase mb-5" style="color: var(--muted);">Oct 2024 — May 2025</p>
+              <p class="text-sm text-center" style="color: var(--muted);">Full-stack React + Node.js/Express system with Google Maps API for real-time GPS tracking.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION with functional form + email + phone + LinkedIn -->
+    <section id="contact" class="px-5 py-20 md:py-28">
+      <div class="mx-auto max-w-4xl">
+        <div class="reveal">
+          <h2 class="font-serif text-4xl md:text-5xl text-center mb-6">Contact</h2>
+          <p class="text-center max-w-2xl mx-auto mb-12 text-[15px]" style="color: var(--muted);">Open to internships, entry-level roles, and collaboration. Let's connect.</p>
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Left: Contact Info Cards (Email, Phone, LinkedIn) -->
+            <div class="space-y-6">
+              <!-- Email Card (clickable) -->
+              <div class="group rounded-2xl p-6 border text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style="border-color: var(--border); background: var(--card);">
+                <div class="inline-flex justify-center mb-4"><div class="rounded-full p-3 transition-all duration-500 bg-black/5 text-black group-hover:bg-black group-hover:text-white">
+                  <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor"><path d="M25.6667 8.16675L15.1772 14.8482C14.8212 15.055 14.4169 15.1639 14.0052 15.1639C13.5936 15.1639 13.1893 15.055 12.8333 14.8482L2.33333 8.16675" stroke-width="2.33333"/><path d="M23.3333 4.66675H4.66666C3.378 4.66675 2.33333 5.71142 2.33333 7.00008V21.0001C2.33333 22.2887 3.378 23.3334 4.66666 23.3334H23.3333C24.622 23.3334 25.6667 22.2887 25.6667 21.0001V7.00008C25.6667 5.71142 24.622 4.66675 23.3333 4.66675Z" stroke-width="2.33333"/></svg>
+                </div></div>
+                <p class="text-xs uppercase mb-1 font-semibold">Email</p>
+                <a class="text-sm hover:opacity-70" href="mailto:fasilyoseph2012@gmail.com" style="color: var(--muted);">fasilyoseph2012@gmail.com</a>
+              </div>
+              
+              <!-- Phone Card (clickable) -->
+              <div class="group rounded-2xl p-6 border text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style="border-color: var(--border); background: var(--card);">
+                <div class="inline-flex justify-center mb-4"><div class="rounded-full p-3 transition-all duration-500 bg-black/5 text-black group-hover:bg-black group-hover:text-white">
+                  <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor"><path d="M16.1373 19.3293C16.3783 19.4399 16.6497 19.4652 16.907 19.4009C17.1642 19.3367 17.3919 19.1867 17.5525 18.9758L17.9666 18.4333C18.184 18.1435 18.4658 17.9083 18.7898 17.7463C19.1138 17.5843 19.4711 17.4999 19.8333 17.4999H23.3333C23.9522 17.4999 24.5456 17.7458 24.9832 18.1833C25.4208 18.6209 25.6666 19.2144 25.6666 19.8333V23.3333C25.6666 23.9521 25.4208 24.5456 24.9832 24.9832C24.5456 25.4208 23.9522 25.6666 23.3333 25.6666C17.7638 25.6666 12.4223 23.4541 8.48407 19.5158C4.54581 15.5776 2.33331 10.2361 2.33331 4.66659C2.33331 4.04775 2.57915 3.45425 3.01673 3.01667C3.45432 2.57908 4.04781 2.33325 4.66665 2.33325H8.16665C8.78548 2.33325 9.37898 2.57908 9.81656 3.01667C10.2541 3.45425 10.5 4.04775 10.5 4.66659V8.16659C10.5 8.52882 10.4156 8.88609 10.2536 9.21008C10.0916 9.53408 9.85644 9.81591 9.56665 10.0333L9.02065 10.4428C8.80647 10.6063 8.6555 10.8389 8.5934 11.1012C8.5313 11.3634 8.56189 11.639 8.67998 11.8813C10.2744 15.1198 12.8968 17.7388 16.1373 19.3293Z" stroke-width="2.33333"/></svg>
+                </div></div>
+                <p class="text-xs uppercase mb-1 font-semibold">Phone</p>
+                <a class="text-sm hover:opacity-70" href="tel:+251979075094" style="color: var(--muted);">+251 979 075 094</a>
+              </div>
+              
+              <!-- LinkedIn Card -->
+              <div class="group rounded-2xl p-6 border text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl" style="border-color: var(--border); background: var(--card);">
+                <div class="inline-flex justify-center mb-4"><div class="rounded-full p-3 transition-all duration-500 bg-black/5 text-black group-hover:bg-black group-hover:text-white">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 1.5C4.5 0.671573 3.82843 0 3 0C2.17157 0 1.5 0.671573 1.5 1.5C1.5 2.32843 2.17157 3 3 3C3.82843 3 4.5 2.32843 4.5 1.5Z"/><path d="M0.5 7.5H5.5V23.5H0.5V7.5Z" stroke-linecap="round"/><path d="M10.5 11.5H15.5V13.5C16.5 12 18.5 10.5 21 10.5C24 10.5 24.5 12.5 24.5 15.5V23.5H19.5V16.5C19.5 14.5 19 13.5 17.5 13.5C15.5 13.5 15.5 15.5 15.5 16.5V23.5H10.5V11.5Z" stroke-linecap="round"/></svg>
+                </div></div>
+                <p class="text-xs uppercase mb-1 font-semibold">LinkedIn</p>
+                <a class="text-sm hover:opacity-70" href="https://www.linkedin.com/in/fasil-y-4621b9204/" target="_blank" rel="noopener noreferrer" style="color: var(--muted);">linkedin.com/in/fasil-y-4621b9204</a>
+              </div>
+            </div>
+            
+            <!-- Right: Functional Contact Form -->
+            <div class="rounded-2xl p-6 border" style="border-color: var(--border); background: var(--card);">
+              <h3 class="font-serif text-xl text-center mb-4">Send Me a Message</h3>
+              <form action="#" method="post" class="space-y-4">
+                <div>
+                  <label class="block text-xs uppercase mb-1" style="color: var(--muted);">Your Name</label>
+                  <input type="text" required class="w-full p-3 rounded-xl border" style="border-color: var(--border); background: white;" placeholder="John Doe">
+                </div>
+                <div>
+                  <label class="block text-xs uppercase mb-1" style="color: var(--muted);">Your Email</label>
+                  <input type="email" required class="w-full p-3 rounded-xl border" style="border-color: var(--border); background: white;" placeholder="john@example.com">
+                </div>
+                <div>
+                  <label class="block text-xs uppercase mb-1" style="color: var(--muted);">Message</label>
+                  <textarea rows="4" required class="w-full p-3 rounded-xl border" style="border-color: var(--border); background: white;" placeholder="Hi Fasil, I'd like to connect..."></textarea>
+                </div>
+                <button type="submit" class="press w-full rounded-full px-6 py-3 text-xs uppercase border text-black hover:bg-black hover:text-white transition" style="border-color: var(--border);">Send Message →</button>
+              </form>
+              <p class="text-xs text-center mt-4 text-gray-400">(Demo form – backend not connected)</p>
+            </div>
+          </div>
+
+          <div class="mt-10 text-center">
+            <a href="#home" class="press inline-flex items-center gap-2 rounded-full px-7 py-4 text-xs uppercase border hover:bg-black hover:text-white transition" style="border-color: var(--border);">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-10">
+    <div class="bg-black text-white">
+      <div class="mx-auto max-w-6xl px-5 py-10">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div><h3 class="font-script text-3xl">Fasil Yoseph</h3><p class="text-sm text-white/60">Software Developer | Aspiring Data Analyst</p></div>
+          <div class="flex gap-4 text-sm text-white/60">
+            <a class="hover:text-white" href="#home">Home</a> <a class="hover:text-white" href="#about">About</a>
+            <a class="hover:text-white" href="#education">Education</a> <a class="hover:text-white" href="#experience">Experience</a> <a class="hover:text-white" href="#contact">Contact</a>
+            <a class="hover:text-white" href="https://www.linkedin.com/in/fasil-y-4621b9204/" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+        <div class="border-t border-white/10 mt-6 pt-6 text-center text-sm text-white/60"><span id="year"></span> © Fasil Yoseph.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top button -->
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12L12 5L19 12"/>
+    </svg>
+  </button>
+
+  <script>
+    const btnMenu = document.getElementById("btnMenu"), mobileMenu = document.getElementById("mobileMenu");
+    if (btnMenu && mobileMenu) {
+      btnMenu.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+      mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("is-visible"); }); }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    if (scrollBtn) {
+      window.addEventListener("scroll", () => scrollBtn.classList.toggle("show", window.scrollY > 300));
+      scrollBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
+  </script>
+</body>
+</html>
